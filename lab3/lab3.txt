@@ -1,0 +1,74 @@
+
+Lab 3 report 
+Albin Löfgren (alblo676)
+Ture Ståhl    (turst683)
+
+
+TASK 1:
+FD1: {A} → {B,C}           FD2: {C} → {A,D}           FD3: {D,E} → {F}
+  A)
+    FD4: C -> {A}     DECOMPOSITION of FD2
+    FD5: C -> {B,C}   TRANSITIVITY of FD4 and FD1
+    FD6: C -> {B}     DECOMPOSITION of FD5
+
+  B)
+    FD7: C -> D        DECOMPOSITIONDECOMPOSITION of FD2
+    FD8: A -> C        DECOMPOSITION of FD1
+    FD9: A -> D        TRANSITIVITY of FD7 & FD8
+    FD10: A,E -> F     TRANSITIVITY of FD9 & FD3 
+
+
+
+TASK 2:
+  A)
+    X = {A}
+    FD1: A -> {B,C}
+    X+ = {A,B,C}
+    FD2: C -> {A,D}
+    X+ = {A,B,C,D}
+
+  B)
+    X = {C,E}
+    FD2: C -> {A,D}
+    X+ = {A,C,D,E}
+    FD1: A -> {B,C}
+    X+ = {A,B,C,D,E}
+    FD3: D,E -> {F}
+    X+ = {A,B,C,D,E,F}
+
+
+
+TASK 3:
+  A)
+    {A,B} AND {A,D}
+  
+  B)
+    FD2 and FD3 violates the BCNF
+
+  C)
+  DECOMPOSE E -> F
+  DECOMPOSE D -> B
+    R1: {E,F}
+    R2: {D,B}
+    R3: {A,C,D,E}
+
+    FDs for R1: {E} -> {F}
+    FDs for R2: {D} -> {B}
+    FDs for R3: {A} -> {C,D,E}
+
+    Candidate keys: AB and AD
+
+
+TASK 4:
+  A)
+    Because FD3 violates the BCNF
+    
+  B)
+    FD3 gives R1 C -> D
+    FD1 gives R2 ABC -> E
+    FD2 gives R3 BC -> AE
+
+    The new relations are
+    R1 C -> D
+    R2 ABC -> E 
+    R3 BC -> AE  

@@ -1,0 +1,50 @@
+8.
+  a)  Encryption, encrypt the data in both transit and in the database.
+      Use tokenization to store the information as gibberish.
+      Have restricted access, so only allow personel with access.
+
+  b) 
+    Security: By having the procedures stored in the database it reduces the
+    amount of information visible making it is less prone to attacks such 
+    as SQL-injections.
+
+    Performance: With procedures stored in the database the amount of data
+    that needs to be transferred are significantly reduced, minimizing the 
+    network latency and reducing the load on the client, leading to an 
+    increased execution speed and thus better performance.
+
+    Consistency: Having logic and rules stored in the database guarantees
+    uniform implementation across various applications, helping to prevent
+    errors and avoid repeating data. It also makes updates and maintenance
+    easier by not needing to deploy frontend code.
+  
+
+9.
+  a)  Reservation added in A.
+
+  b)  When we do SELECT * FROM ba_reservation; in B it says table is empty.
+      This is because the reservation hasn't been comitted in A yet.
+
+  c)  When we try to edit/modify the reservation in B, it gets put on a wait 
+  until it can access the reservation added in A (when its commited). 
+  Because no reservation in commited in A, B thorws a "Lock wait timeout exceeded" error.
+      
+
+10.
+  a)  No, because if not enough seats are avalible a booking/payment can't occur.
+
+  b)  Yes, if seats calulated at the same time and they both return that there 
+  are avalible seats before a payment is done and both returns that there are 
+  seats avalible before the process that sets seats to not avalible can be run.
+  If the sleep is placed between calcFreeSeats and addBooking overbooking will occur.
+
+  c)  If we add a sleep as we said in 10b we can get a overbooking.
+
+  d)  For this implementation we have added TRANSACTION and FOR UPDATE. 
+  The TRANSACTION ensures that all critical operations are enclosed and that
+  they do not overlap.
+  After starting the transaction we select the nr_of_free_seats, where the departure_week
+  is equal to one since that is the only uniqe id, to ensure that it cannot
+  be tamperd with by other operations while we are reading it. Other programs that
+  want to read/write to the nr_of_free_seats would have to wait in the FOR UPDATE.
+  After the payment is complete we release the nr_of_free_seats using COMMIT. 
